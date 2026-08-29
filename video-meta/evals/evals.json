@@ -3,22 +3,64 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "We need a 2-minute product demo video for our SaaS homepage. What's the fastest way to produce it?",
-      "expected_output": "Should route to `video-pipeline` and run its stages: intake (16:9 for a homepage, 2 min, existing assets), script, then a shot list assigning each shot a source — screen recording as `existing`, titles/callouts as `programmatic` (Hyperframes or Remotion), establishing/lifestyle B-roll as `generation` (Veo/Runway), narration via voiceover or `ai-avatars`. Then ffmpeg assembly, captions, and QC. Should check for product-marketing.md first and cross-reference copywriting for the script.",
+      "prompt": "Make a 15-second ad for our new espresso machine. It's for Instagram Reels.",
+      "expected_output": "Should route by video type first: load `commercial` (the entry point), which refers to `video-pipeline` as the engine. Should NOT write a script or prompts immediately — Stage 1 is asking the user for style references: offer browsing sites (Ads of the World filtered to the industry, TikTok Creative Center for 9:16 social, Meta Ad Library for competitors, AIShotStudio for AI-look calibration) and ask them to pick 1-3 and paste links. Should state the commercial tuning card's dials: 15s / 9:16, product-drama arc with accelerating rhythm, product close-ups reference-locked to real photos (ask the client for multi-view product photos — never free-hand generate the product), programmatic end-card CTA. Should do the budget arithmetic in the open.",
       "assertions": [
+        "Routes to the commercial type workflow, not directly to a production lane",
+        "Asks the user for style references BEFORE writing anything, offering specific reference sites",
+        "Applies the commercial tuning card (15s/9:16, product-drama structure)",
+        "Requires real product photos as reference assets — never free-hand generates the product",
+        "Puts the CTA/claims on a programmatic layer, not in generated footage",
+        "Shows budget arithmetic before generating"
+      ],
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "We need a 2-minute product demo video for our SaaS homepage. What's the fastest way to produce it?",
+      "expected_output": "Should route to `saas-intro` (the type entry point), which refers to `video-pipeline` for the stage order. Should apply the saas-intro tuning card: 60-90s is the norm for a landing page (push back gently on 2 minutes or confirm), 16:9, problem → product reveal → demo (2-3 workflows max) → proof → CTA. Footage mix: real product UI = screen recording (`existing`), NEVER generated UI; titles/callouts as `programmatic` (Hyperframes or Remotion); light `generation` only for problem-setup B-roll; narration via VO or `ai-avatars`. Should check for product-marketing.md at intake and cross-reference copywriting for the script. Should mention captions and that the CTA matches the landing-page button verbatim.",
+      "assertions": [
+        "Routes via the saas-intro type workflow",
         "Checks for product-marketing.md",
-        "Walks through Product Demo workflow steps",
         "Uses real screen recording, not AI generated UI",
-        "Recommends programmatic overlay tool",
+        "Recommends programmatic overlay tool for titles/callouts",
         "Mentions captions",
         "Cross-references copywriting skill"
       ],
       "files": []
     },
     {
-      "id": 2,
+      "id": 3,
+      "prompt": "Here's my confirmed storyboard for a 30-second brand video with a recurring character and our product in four shots. Generate the video now.",
+      "expected_output": "Should NOT generate immediately. Stage 3 of the pipeline: reverse-engineer the asset list first — categorize needed assets into Must Prepare / Recommended / Optional, and for each specify what it controls during generation, which elements it must NOT influence, and where the AI is most likely to fail if it's missing (e.g. recurring character needs a multi-view character sheet; the product needs real reference photos). Then Stage 4: generate ONE pilot test shot — the shot exercising the most asset bindings — with a prompt that names which asset controls which element, allows no interference between reference sources, follows the storyboard's event sequence, adds no new plot points and no adjective pileup. Only after the user approves the pilot does batching start (cheapest → dearest). Core principle stated: assets provide the specific information; prompts define the relationships among them. Since 30s spans multiple generations, i2v keyframes pin continuity across seams.",
+      "assertions": [
+        "Refuses to generate immediately; reverse-engineers the asset list first",
+        "Categorizes assets into Must Prepare / Recommended / Optional with controls, must-not-influence, and failure modes",
+        "Requires a character sheet and real product references before generating",
+        "Generates one pilot test shot (most asset bindings) and gets user approval before batching",
+        "Prompt discipline: asset-per-element binding, no cross-interference, event sequence, no new plot, no adjective pileup",
+        "Notes i2v keyframes for continuity since the video exceeds 15s"
+      ],
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "I want to generate a 10-second clip of a person typing on a laptop in a coffee shop for our landing page. Which AI tool?",
+      "expected_output": "Should load `ai-video-generation` directly (single clip, approach already known — no full video to produce). Should compare models (Veo for quality with synced audio, Runway for motion control, Kling/Seedance for cost-effective volume) but check what's actually hosted via Comfy Cloud MCP `search-models` before promising a specific model — the comparison table is the wish list, the hosted catalog is the menu. Should apply the prompt-craft split: Seedance/Kling/Veo prompts via `visual-skills:video` if installed, otherwise the skill's own prompting reference with a structured prompt (subject + action + camera + lighting + style), pulling camera vocabulary from shot-design-library and a style block from cinematic-looks. Should warn about common mistakes: vagueness, stacked camera moves, requesting readable text (text goes on an overlay).",
+      "assertions": [
+        "Loads ai-video-generation directly for a single-clip request",
+        "Compares Veo, Runway, and Kling/Seedance",
+        "Checks hosted availability via Comfy Cloud search-models before promising a model",
+        "Provides a structured prompt example using the shot-design/cinematic-looks vocabulary",
+        "Hands prompt craft to visual-skills:video when installed for covered models",
+        "Warns against readable text in generated footage"
+      ],
+      "files": []
+    },
+    {
+      "id": 5,
       "prompt": "We want to make weekly product update videos. About 60 seconds each. Don't want to be on camera. Recommend a setup.",
-      "expected_output": "Should recommend an AI avatar workflow given recurring weekly cadence and no-camera preference. Should recommend HeyGen specifically: best lip-sync, has an MCP server (so agents can generate videos directly), 230+ avatars, 140+ languages, Creator plan supports unlimited 5-minute videos. Should explain custom avatars (upload 2-5 min of yourself for a digital twin) as an option for brand consistency. Should outline the recurring pipeline: script written from product context, HeyGen generates avatar video, optional programmatic overlay with Hyperframes for UI screenshots/callouts, export and distribute. Should mention this is exactly the case where AI avatars shine vs other approaches (recurring content, multilingual versions, personalized outreach at scale). Should warn: if authentic founder content matters more than scale, film yourself instead.",
+      "expected_output": "Should recommend an AI avatar workflow given recurring weekly cadence and no-camera preference. Should recommend HeyGen specifically: best lip-sync, has an MCP server (so agents can generate videos directly), 230+ avatars, 140+ languages, Creator plan supports unlimited 5-minute videos. Should explain custom avatars (upload 2-5 min of yourself for a digital twin) as an option for brand consistency. Should outline the recurring pipeline: script written from product context, HeyGen generates avatar video, optional programmatic overlay with Hyperframes for UI screenshots/callouts, export and distribute. Should note avatars need a HeyGen/Synthesia account — Comfy Cloud doesn't cover them. Should warn: if authentic founder content matters more than scale, film yourself instead.",
       "assertions": [
         "Recommends AI avatar approach",
         "Names HeyGen specifically",
@@ -30,20 +72,7 @@
       "files": []
     },
     {
-      "id": 3,
-      "prompt": "I want to generate a 10-second clip of a person typing on a laptop in a coffee shop for our landing page. Which AI tool?",
-      "expected_output": "Should apply the AI Video Generation model comparison. Should recommend Veo 3 for highest quality with synced audio, Runway Gen-4 for motion control and temporal consistency (~10 sec/gen sweet spot), or Kling 3.0 for lower-cost volume production. Should give a structured video prompt example following Subject + Action + Camera + Style + Mood pattern: 'A close-up shot of hands typing on a laptop keyboard in a cozy coffee shop, shallow depth of field, warm afternoon lighting through a window, camera holds steady, cinematic color grading, 4K.' Should warn about common mistakes: too vague, ignoring camera movement, forgetting style, requesting readable text. Should mention Sora has had limited availability — check current status.",
-      "assertions": [
-        "Compares Veo, Runway, and Kling",
-        "Provides structured video prompt example",
-        "Follows Subject + Action + Camera + Style + Mood pattern",
-        "Warns about common prompt mistakes",
-        "Notes Sora reliability caveats"
-      ],
-      "files": []
-    },
-    {
-      "id": 4,
+      "id": 6,
       "prompt": "We just did a 60-minute webinar. How do we get short clips out of it for social?",
       "expected_output": "Should apply the Repurposing Workflow: long-form content → Descript (clean up, remove filler, polish) → Opus Clip (auto-extract 5-10 best moments, scores virality potential) → CapCut (add captions, effects, platform styling) → distribute to TikTok, Reels, Shorts, LinkedIn. Should explain when to use each tool: Descript for transcript-based editing, Opus Clip for finding the best moments at scale, CapCut for platform-native polish, Captions.ai for auto-captions and eye-contact correction if needed. Should mention 85% of social video is watched without sound — captions are essential. Should mention aspect ratio matters: 9:16 for TikTok/Reels/Shorts, 1:1 or 9:16 for LinkedIn. Should recommend hooking in the first 3 seconds — cross-reference social skill.",
       "assertions": [
@@ -57,9 +86,9 @@
       "files": []
     },
     {
-      "id": 5,
+      "id": 7,
       "prompt": "We need to generate 50 personalized intro videos for sales outreach. Each one mentions a different company name and pain point.",
-      "expected_output": "Should recommend an agent-native pipeline combining HeyGen MCP (or API) for the avatar narration + Hyperframes for any visual overlays. Should explain: prepare a master script template with variables, run a loop generating 50 HeyGen videos each with a personalized script, optional programmatic overlays via Hyperframes for company logo or visual context. Should note HeyGen is well-suited to personalized outreach at scale and has an MCP server. Should warn about quality tradeoffs at volume and recommend testing the first 5 manually before generating all 50. Should mention reply tracking to measure ROI vs cold text emails — these are expensive to produce so should outperform email significantly to justify the effort. Should mention captions for the videos.",
+      "expected_output": "Should recommend an agent-native pipeline combining HeyGen MCP (or API) for the avatar narration + Hyperframes for any visual overlays. Should explain: prepare a master script template with variables, run a loop generating 50 HeyGen videos each with a personalized script, optional programmatic overlays via Hyperframes for company logo or visual context. Should note HeyGen is well-suited to personalized outreach at scale and has an MCP server. Should warn about quality tradeoffs at volume and recommend testing the first 5 manually before generating all 50 — the same pilot-before-batch discipline the pipeline uses. Should mention reply tracking to measure ROI vs cold text emails — these are expensive to produce so should outperform email significantly to justify the effort. Should mention captions for the videos.",
       "assertions": [
         "Recommends HeyGen + Hyperframes pipeline",
         "Names HeyGen MCP server",
@@ -71,7 +100,7 @@
       "files": []
     },
     {
-      "id": 6,
+      "id": 8,
       "prompt": "Should I use Hyperframes or Remotion for programmatic video?",
       "expected_output": "Should compare the two based on the When to Pick Which table. Should recommend Hyperframes if: agent-driven (plain HTML/CSS, no React DSL — AI models generate better HTML than React components), minimal learning curve, basic animation needs, local rendering is fine, want Apache 2.0 license. Should recommend Remotion if: already a React shop, need complex animations (Spring, interpolate), need large-scale batch rendering via Lambda for AWS scale, can handle the React + Remotion API learning curve, comfortable with the company license for commercial use. Should note Hyperframes is from HeyGen and LLM-native by design. Should ask about the user's tech stack and animation complexity to recommend a final choice.",
       "assertions": [
@@ -85,7 +114,7 @@
       "files": []
     },
     {
-      "id": 7,
+      "id": 9,
       "prompt": "There's a TikTok edit style I love — fast cuts, one-word captions that pop, a whoosh on every scene change. I have my own talking-head clip. Break down how that edit works so I can replicate the style. Here's the reference: [link]",
       "expected_output": "Should apply references/edit-anatomy.md (reverse-engineer the edit into a reusable spec), not just describe it. Should pull the reference with watch-video (visual/multimodal to read frames + caption style + cut timing) or social-fetch — not qualify from the transcript alone. Should extract the edit anatomy beat by beat across the dimensions (shot/framing, cut rhythm/cuts-per-second, on-screen text content+placement+timing, caption style, motion/punch-ins, b-roll/overlays, sound design, the first-2s hook, pacing curve) and output BOTH a per-beat beat-sheet table AND a short style summary of the 3-5 signature moves. Should emphasize patterns over instance-logging. Should present the beat sheet for a review-once approval (does the on-screen text say what you want; do scene changes land where you want) before executing, and note the spec can be executed in Remotion/Hyperframes, CapCut, or an AI restyle tool. Should apply the originality guardrail: copy the editing grammar applied to the user's own footage/message, never the reference's footage, script, voiceover, or music.",
       "assertions": [
